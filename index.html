@@ -448,7 +448,7 @@ rt{font-family:var(--jp);font-weight:400}
 .ktile .k,.mk,.today .kj,.fc-front .big{font-weight:500}
 
 #qQ rt,#qOpts rt,#qIns rt,#qHint rt{display:none}
-.daychips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.daychips .fchip{flex:0 0 auto;padding:8px 13px;font-size:13px}.vdayh{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:14px 2px 0;font-weight:800;font-size:17px;color:var(--ink,inherit)}.vdayh small{color:var(--muted);font-weight:600;font-size:13px}.vdayh:first-child{margin-top:0}.vno{flex:0 0 auto;min-width:26px;height:26px;border-radius:8px;background:var(--line);color:var(--muted);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}.vdaynav{display:flex;gap:10px;justify-content:center;margin-top:18px}.vdaynav:empty{display:none}.vm-alt{margin-bottom:8px;color:var(--muted)}.vm-xp{line-height:1.8}</style>
+.daychips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.daychips .fchip{flex:0 0 auto;padding:8px 13px;font-size:13px}.vdayh{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:14px 2px 0;font-weight:800;font-size:17px;color:var(--ink,inherit)}.vdayh small{color:var(--muted);font-weight:600;font-size:13px}.vdayh:first-child{margin-top:0}.vno{flex:0 0 auto;min-width:26px;height:26px;border-radius:8px;background:var(--line);color:var(--muted);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}.vdaynav{display:flex;gap:10px;justify-content:center;margin-top:18px}.vdaynav:empty{display:none}.vm-alt{margin-bottom:8px;color:var(--muted)}.vm-xp{line-height:1.8}.emp-dm{width:1.4em;height:1.4em;vertical-align:-.3em;margin-left:6px}.fc-scene{height:380px}.fc-back{overflow:hidden;justify-content:safe center}.fc-ex:empty{display:none}.fc-ex{margin-top:16px;padding-top:6px;border-top:1px solid rgba(255,255,255,.25);width:100%;text-align:left}.fx-i{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px dashed rgba(255,255,255,.18)}.fx-i:last-child{border-bottom:0;padding-bottom:0}.fx-n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:12px}.fx-b{flex:1;min-width:0}.fc-ex .j{font-size:17px;line-height:2.05;font-weight:400}.fc-ex .j rt{font-size:.52em;color:rgba(255,255,255,.75)}.fc-ex .j u{text-decoration:none;border-bottom:2px solid #ffb4a8}.fc-ex .t{font-size:13.5px;opacity:.85;margin-top:2px;line-height:1.45}@media(max-width:520px){.fc-back{padding:22px 16px}.fc-ex .j{font-size:16px}}</style>
 </head>
 <body>
 
@@ -602,10 +602,10 @@ rt{font-family:var(--jp);font-weight:400}
   <section class="view" id="v-flashcard">
     <div class="page-head" style="text-align:center"><div class="tag">単語カード</div><h1>Flashcard</h1><p style="margin:0 auto">Klik kartu (atau tekan spasi) untuk membalik. Pakai tombol di bawah untuk menandai.</p></div>
     <div class="fc-wrap">
-      <div class="chips" id="fcDeck" style="justify-content:center"></div>
+      <div class="chips" id="fcDeck" style="justify-content:center"></div><div class="chips daychips" id="fcDays" style="margin-top:8px;justify-content:flex-start"></div>
       <div class="fc-scene"><div class="fc" id="fc">
         <div class="fc-face fc-front"><div class="big" id="fcFront"></div><div class="hint">Klik untuk membalik ↻</div></div>
-        <div class="fc-face fc-back"><div class="r" id="fcR"></div><div class="mm" id="fcM"></div><div class="xx" id="fcX"></div></div>
+        <div class="fc-face fc-back"><div class="r" id="fcR"></div><div class="mm" id="fcM"></div><div class="xx" id="fcX"></div><div class="fc-ex" id="fcEx"></div></div>
       </div></div>
       <div class="fc-info"><span id="fcPos"></span><span id="fcMast"></span></div>
       <div class="bar" style="margin-bottom:18px"><i id="fcBar"></i></div>
@@ -6854,7 +6854,7 @@ function renderToday(){
 function renderKanji(){
   const q=$("#kSearch").value.trim().toLowerCase();
   const list=KANJI.map((k,i)=>[k,i]).filter(([k])=>!q||k.join(" ").toLowerCase().includes(q));
-  $("#kGrid").innerHTML=list.length?list.map(([k,i])=>`<button class="ktile ${mastered.has("k"+i)?"done":""}" onclick="openKanji(${i})"><div class="k">${k[0]}</div><div class="m">${esc(k[3].split(",")[0])}</div></button>`).join(""):`<div class="empty">Tidak ditemukan 🙈</div>`;
+  $("#kGrid").innerHTML=list.length?list.map(([k,i])=>`<button class="ktile ${mastered.has("k"+i)?"done":""}" onclick="openKanji(${i})"><div class="k">${k[0]}</div><div class="m">${esc(k[3].split(",")[0])}</div></button>`).join(""):`<div class="empty">Tidak ditemukan <svg class="emp-dm" viewBox="0 0 100 100" aria-hidden="true"><use href="#daruma"/></svg></div>`;
 }
 $("#kSearch").oninput=renderKanji;
 let curK=0;
@@ -6918,14 +6918,14 @@ function renderVocab(keep){
       for(const [v,no] of f){if(n>=lim)break;html+=vItem(v,"N2",no);n++}}
     $("#vCount").textContent=q?`${total} kata ditemukan di semua Day`:vDay==="all"?`${total} kata · JLPT N2 · per Day`:`${vDay==="x"?"Kosakata lainnya":"Day "+vDay} · ${total} kata · ketuk kata untuk lihat penjelasan`;
     $("#vMore").style.display=total>lim?"inline-flex":"none";$("#vMore").textContent=`Tampilkan lebih banyak (${total-lim} lagi)`;
-    $("#vList").innerHTML=html||`<div class="empty">Tidak ditemukan 🙈</div>`;
+    $("#vList").innerHTML=html||`<div class="empty">Tidak ditemukan <svg class="emp-dm" viewBox="0 0 100 100" aria-hidden="true"><use href="#daruma"/></svg></div>`;
     if(!q&&vDay!=="all"&&vDay!=="x"){const d=+vDay;nav.innerHTML=(d>1?`<button class="btn btn-soft" data-go="${d-1}">‹ Day ${d-1}</button>`:"")+(d<VDN.length?`<button class="btn btn-soft" data-go="${d+1}">Day ${d+1} ›</button>`:"")}
     return;
   }
   const list=VOCAB[vLv].filter(v=>(vCat==="all"||v[3]===vCat)&&hit(v));
   $("#vCount").textContent=`${list.length} kata · JLPT ${vLv} · ketuk kata untuk lihat penjelasan`;
   $("#vMore").style.display=list.length>vShow?"inline-flex":"none";$("#vMore").textContent=`Tampilkan lebih banyak (${list.length-vShow} lagi)`;
-  $("#vList").innerHTML=list.length?list.slice(0,vShow).map(v=>vItem(v,vLv)).join(""):`<div class="empty">Tidak ditemukan 🙈</div>`;
+  $("#vList").innerHTML=list.length?list.slice(0,vShow).map(v=>vItem(v,vLv)).join(""):`<div class="empty">Tidak ditemukan <svg class="emp-dm" viewBox="0 0 100 100" aria-hidden="true"><use href="#daruma"/></svg></div>`;
 }
 $("#vDayNav").onclick=e=>{const b=e.target.closest("[data-go]");if(b)vSetDay(b.dataset.go,1)};
 let EXV={};try{EXV=JSON.parse(document.getElementById("exData").textContent)}catch(e){}
@@ -6981,7 +6981,7 @@ function renderGram(keep){
   $("#gCount").textContent=`${list.length} pola`+(gLv==="Semua"?"":gLv==="Lainnya"?" · tanpa level":` · JLPT ${gLv}`);
   $("#gList").className=$("#gFuri").checked?"":"hide-rt";
   $("#gMore").style.display=list.length>gShow?"inline-flex":"none";$("#gMore").textContent=`Tampilkan lebih banyak (${list.length-gShow} lagi)`;
-  $("#gList").innerHTML=list.length?list.slice(0,gShow).map(g=>`<details class="gitem" data-no="${g.no}"><summary><div style="min-width:0"><div class="gpat">${esc(g.t)}${g.lv?`<span class="lvb ${g.lv}">${g.lv}</span>`:""}</div><div class="gmean">${esc(g.m)}</div></div><span class="garrow">⌄</span></summary><div class="gbody"></div></details>`).join(""):`<div class="empty">Tidak ditemukan 🙈</div>`;
+  $("#gList").innerHTML=list.length?list.slice(0,gShow).map(g=>`<details class="gitem" data-no="${g.no}"><summary><div style="min-width:0"><div class="gpat">${esc(g.t)}${g.lv?`<span class="lvb ${g.lv}">${g.lv}</span>`:""}</div><div class="gmean">${esc(g.m)}</div></div><span class="garrow">⌄</span></summary><div class="gbody"></div></details>`).join(""):`<div class="empty">Tidak ditemukan <svg class="emp-dm" viewBox="0 0 100 100" aria-hidden="true"><use href="#daruma"/></svg></div>`;
 }
 $("#gList").addEventListener("toggle",e=>{const d=e.target;if(!d.open)return;const b=d.querySelector(".gbody");if(b.dataset.ok)return;const g=BUNPOU[+d.dataset.no-1];b.innerHTML=gBody(g);b.dataset.ok=1},true);
 $("#gSearch").oninput=()=>renderGram();$("#gFuri").onchange=()=>renderGram(true);$("#gMore").onclick=()=>{gShow+=60;renderGram(true)};
@@ -6992,24 +6992,42 @@ $("#fcDeck").innerHTML=`<button class="fchip on" data-d="kanji">漢字 Kanji</bu
 $("#fcDeck").onclick=e=>{const b=e.target.closest(".fchip");if(!b)return;deck=b.dataset.d;document.querySelectorAll("#fcDeck .fchip").forEach(x=>x.classList.toggle("on",x===b));buildDeck()};
 const deckLen=()=>deck==="kanji"?KANJI.length:VOCAB[deck].length;
 const idOf=i=>deck==="kanji"?"k"+i:"v"+deck+"_"+i;
+let fcDay=store.get("fcDay","1"),FCIDX=null;
+function fcPool(){
+  if(deck!=="N2")return [...Array(deckLen()).keys()];
+  if(!FCIDX){FCIDX={};VOCAB.N2.forEach((v,i)=>FCIDX[v[0]+"|"+v[1]]=i)}
+  if(fcDay==="all"){const s=new Set(),r=[];VDN.forEach(d=>(VDAY[d]||[]).forEach(k=>{const i=FCIDX[k];if(i!==undefined&&!s.has(i)){s.add(i);r.push(i)}}));VOCAB.N2.forEach((v,i)=>{if(!s.has(i))r.push(i)});return r}
+  if(fcDay==="x")return VOCAB.N2.map((v,i)=>VINDAY.has(v[0]+"|"+v[1])?-1:i).filter(i=>i>=0);
+  return (VDAY[fcDay]||[]).map(k=>FCIDX[k]).filter(i=>i!==undefined);
+}
+function fcDaysRender(){
+  const c=$("#fcDays");if(deck!=="N2"){c.style.display="none";c.innerHTML="";return}
+  c.style.display="flex";
+  c.innerHTML=[["all","Semua Day"],...VDN.map(d=>[String(d),"Day "+d]),["x","Lainnya"]].map(([k,t])=>`<button class="fchip ${k===fcDay?"on":""}" data-fd="${k}">${t}</button>`).join("");
+  const on=c.querySelector(".fchip.on");if(on)setTimeout(()=>{c.scrollLeft=on.offsetLeft-c.clientWidth/2+on.offsetWidth/2},0);
+}
+$("#fcDays").onclick=e=>{const b=e.target.closest(".fchip");if(!b)return;fcDay=b.dataset.fd;store.set("fcDay",fcDay);document.querySelectorAll("#fcDays .fchip").forEach(x=>x.classList.toggle("on",x===b));buildDeck()};
 function buildDeck(shuf){
-  let ids=[...Array(deckLen()).keys()];
+  fcDaysRender();
+  let ids=fcPool();
   if($("#fcOnly").checked)ids=ids.filter(i=>!mastered.has(idOf(i)));
   order=shuf?shuffle(ids):ids;pos=0;showCard();
 }
 function showCard(){
   $("#fc").classList.remove("flip");
-  const n=deckLen(),m=[...Array(n).keys()].filter(i=>mastered.has(idOf(i))).length;
+  const pool=fcPool(),n=pool.length,m=pool.filter(i=>mastered.has(idOf(i))).length;
   $("#fcMast").textContent=`✓ ${m}/${n} hafal`;$("#fcBar").style.width=(m/n*100)+"%";
-  if(!order.length){$("#fcFront").className="big word";$("#fcFront").textContent="🎉";$("#fcR").textContent="";$("#fcM").textContent="Semua sudah hafal!";$("#fcX").textContent="";$("#fcPos").textContent="0/0";return}
+  if(!order.length){$("#fcFront").className="big word";$("#fcFront").textContent="🎉";$("#fcR").textContent="";$("#fcM").textContent="Semua sudah hafal!";$("#fcX").textContent="";$("#fcEx").innerHTML="";fcFit();$("#fcPos").textContent="0/0";return}
   const i=order[pos];
   setTimeout(()=>{
-    if(deck==="kanji"){const k=KANJI[i];$("#fcFront").className="big";$("#fcFront").textContent=k[0];$("#fcR").textContent=k[1]+" ／ "+k[2];$("#fcM").textContent=k[3];$("#fcX").textContent=k[4]+"（"+k[5]+"）"+k[6]}
-    else{const v=VOCAB[deck][i];$("#fcFront").className="big word";$("#fcFront").textContent=v[0];$("#fcR").textContent=v[1];$("#fcM").textContent=v[2];$("#fcX").textContent=CAT[v[3]]+" · JLPT "+deck}
+    if(deck==="kanji"){const k=KANJI[i];$("#fcFront").className="big";$("#fcFront").textContent=k[0];$("#fcR").textContent=k[1]+" ／ "+k[2];$("#fcM").textContent=k[3];$("#fcX").textContent=k[4]+"（"+k[5]+"）"+k[6];$("#fcEx").innerHTML="";fcFit()}
+    else{const v=VOCAB[deck][i];$("#fcFront").className="big word";$("#fcFront").textContent=v[0];$("#fcR").textContent=v[1];$("#fcM").textContent=v[2];$("#fcX").textContent=CAT[v[3]]+" · JLPT "+deck;let ex=EXV[v[0]+"|"+v[1]]||[];if(ex.length&&!Array.isArray(ex[0]))ex=[ex];$("#fcEx").innerHTML=ex.slice(0,3).map((e,n)=>`<div class="fx-i"><span class="fx-n">${n+1}</span><div class="fx-b"><div class="j jp">${furiH(e[0])}</div><div class="t">${esc(e[1])}</div></div></div>`).join("")}fcFit()
   },120);
-  $("#fcPos").textContent=`Kartu ${pos+1} / ${order.length}`+(mastered.has(idOf(i))?" · ✓":"");
+  $("#fcPos").textContent=(deck==="N2"?(fcDay==="all"?"Semua Day · ":fcDay==="x"?"Lainnya · ":"Day "+fcDay+" · "):"")+`Kartu ${pos+1} / ${order.length}`+(mastered.has(idOf(i))?" · ✓":"");
 }
-function flip(){$("#fc").classList.toggle("flip")}
+function fcFit(){const sc=document.querySelector(".fc-scene"),bk=document.querySelector(".fc-back");sc.style.height="";const need=bk.scrollHeight;if(need>bk.clientHeight+2)sc.style.height=(need+4)+"px"}
+addEventListener("resize",()=>fcFit());addEventListener("hashchange",()=>setTimeout(fcFit,50));
+function flip(){fcFit();$("#fc").classList.toggle("flip")}
 $("#fc").onclick=flip;
 const next=()=>{if(!order.length)return;pos=(pos+1)%order.length;showCard()};
 $("#fcPrev").onclick=()=>{if(!order.length)return;pos=(pos-1+order.length)%order.length;showCard()};
