@@ -314,6 +314,12 @@ ruby{ruby-align:center}
 .qquit{padding:8px 14px;font-size:13px}
 .fx-verdict{font-weight:800;margin-bottom:10px}
 .fx-sec{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--muted);margin:14px 0 8px;text-transform:uppercase}
+.vq-ans{margin-top:6px;font-weight:500}.vq-ans .jp{font-weight:400}
+.vq-src{display:inline-block;margin-left:8px;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.7);color:var(--muted);font-weight:500}
+.vq-sec{margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.vq-ex{padding:8px 12px;margin-top:6px;background:rgba(255,255,255,.65);border-radius:10px}
+.vq-jp{font-size:17px;line-height:2.1;font-weight:400}.vq-jp rt{font-size:10px;color:var(--muted)}.vq-jp u{text-decoration:none;color:var(--red);border-bottom:2px solid currentColor}
+.vq-tr{font-size:14px;color:var(--muted);font-weight:400}
 .fx-sent{font-size:18px;font-weight:700;line-height:2.1}
 .fx-sent b{color:var(--red)}
 .fx-sent rt{font-size:10px;color:var(--muted)}
@@ -9096,6 +9102,7 @@ function starExplain(q,val){
     <button class="fx-link" onclick="openBunpou(${g.no})">Lihat pola lengkap →</button></div>`;
   return h;
 }
+const VQSRC={};
 function mkQ(type,lv,id){const q=mkQ0(type,lv,id);q._t=type;q._id=id;return q}
 function mkQ0(type,lv,id){
   const V=VOCAB[lv];
@@ -9106,10 +9113,19 @@ function mkQ0(type,lv,id){
   if(type==="read"){const v=V[id??(Math.random()*V.length|0)];
     return{t:`Bagaimana cara bacanya? · ${lv}`,q:v[0],h:"",a:v[1],o:shuffle([v[1],...pickWrong(V.map(x=>x[1]),v[1],3)]),ex:`${v[0]}（${v[1]}）= ${v[2]}`}}
   if(type==="vocab"){const v=V[id??(Math.random()*V.length|0)];
+    if(lv==="N2"){const k=v[0]+"|"+v[1],src=[];if(VINDAY.has(k))src.push("ck");if(NMIN.has(k))src.push("nm");
+      const sc=VQSRC[id]&&src.includes(VQSRC[id])?VQSRC[id]:src.length?src[Math.random()*src.length|0]:"ck",dd=sc==="nm"?NMDAY:VDAY,day=Object.keys(dd).find(d=>dd[d].includes(k));
+      const P=V.filter(x=>{const kk=x[0]+"|"+x[1];return VINDAY.has(kk)||NMIN.has(kk)}),PS=P.filter(x=>x[3]===v[3]);
+      const wrong=pickWrong((PS.length>20?PS:P).map(x=>x[2]),v[2],3);
+      const tag=(sc==="nm"?"森 Nihongo no Mori":"Day Utama")+(day?" · Day "+day:"");
+      const exs=(EXV[k]||[]).slice(0,2);
+      const exh=`<div class="vq-ans"><span class="jp">${esc(v[0])}</span>（<span class="jp">${esc(v[1])}</span>）= ${esc(v[2])}<span class="vq-src">${tag}</span></div>`+(exs.length?`<div class="vq-sec">Contoh kalimat</div>`+exs.map(e=>`<div class="vq-ex"><div class="vq-jp jp">${furiH(e[0])}</div><div class="vq-tr">${esc(e[1])}</div></div>`).join(""):"");
+      return{t:`Apa arti kata ini? · N2 · ${tag}`,q:v[0],h:v[1],a:v[2],o:shuffle([v[2],...wrong]),ex:`${v[0]}（${v[1]}）= ${v[2]}`,exh}}
     return{t:`Apa arti kata ini? · ${lv}`,q:v[0],h:v[1],a:v[2],o:shuffle([v[2],...pickWrong(V.map(x=>x[2]),v[2],3)]),ex:`${v[0]}（${v[1]}）= ${v[2]}`}}
 }
 function poolIds(type,lv){
   if(type==="kanji")return KANJI.map((_,i)=>i);
+  if(type==="vocab"&&lv==="N2")return VOCAB.N2.map((v,i)=>[v,i]).filter(([v])=>{const k=v[0]+"|"+v[1];return VINDAY.has(k)||NMIN.has(k)}).map(([,i])=>i);
   if(type==="read"||type==="vocab")return VOCAB[lv]?VOCAB[lv].map((_,i)=>i):[];
   if(type==="gram")return [...new Set(CLOZE[lv].map(x=>x.g.no))];
   if(type==="star")return [...new Set(STAR.filter(x=>x.lv===lv).map(x=>x.no))];
@@ -9131,7 +9147,11 @@ function startQuiz(m){
   for(const t of types){
     if(!want[t])continue;
     const isPat=t==="gram"||t==="star",pool=poolIds(t,qLv).filter(x=>!isPat||!usedPat.has(x));
-    const ids=deckDraw(t+"_"+(t==="kanji"?"all":qLv),pool,Math.min(want[t],pool.length));
+    let ids;
+    if(t==="vocab"&&qLv==="N2"){const K=i=>VOCAB.N2[i][0]+"|"+VOCAB.N2[i][1],n=Math.min(want[t],pool.length),na=Math.ceil(n/2)-(Math.random()<.5&&n%2?1:0);
+      const A=deckDraw("vocab_N2_ck",pool.filter(i=>VINDAY.has(K(i))),na);A.forEach(i=>VQSRC[i]="ck");
+      const B=deckDraw("vocab_N2_nm",pool.filter(i=>NMIN.has(K(i))&&!A.includes(i)),n-A.length);B.forEach(i=>VQSRC[i]="nm");ids=[...A,...B];}
+    else ids=deckDraw(t+"_"+(t==="kanji"?"all":qLv),pool,Math.min(want[t],pool.length));
     for(const id of ids){if(isPat)usedPat.add(id);qs.push(mkQ(t,qLv,id))}
   }
   // isi kekurangan (kalau ada) dengan jenis soal lain yang masih punya stok
@@ -9160,7 +9180,7 @@ function answer(btn,val){
   const fb=$("#qFb");fb.className="feedback show";fb.style.background=ok?"var(--matcha-soft)":"var(--red-soft)";
   q.got=ok;
   const verdict=q.kind==="mg"?(ok?"✓ 正解！Benar. ":`✗ 残念… Jawaban: <b>${q.m.a+1}</b>　<span class="jp" style="font-weight:400">${q.m.s===6?"":esc(q.a)}</span>`):(ok?"✓ 正解！Benar. ":"✗ 残念… Jawaban: <b>"+esc(q.a)+"</b>"+(/[.。…!?]$/.test(q.a)?" ":". "));
-  fb.innerHTML=q.kind==="p9"?`<div class="fx-verdict">${verdict}</div>${p9Explain(q,val)}`:q.kind==="mg"?`<div class="fx-verdict">${verdict}</div>${mgExplain(q,val)}`:q.kind==="st"?`<div class="fx-verdict">${verdict}</div>${starExplain(q,val)}`:q.oi?`<div class="fx-verdict">${verdict}</div>${gramExplain(q,val)}`:verdict+"<br><span style='font-weight:500'>"+esc(q.ex)+"</span>";
+  fb.innerHTML=q.kind==="p9"?`<div class="fx-verdict">${verdict}</div>${p9Explain(q,val)}`:q.kind==="mg"?`<div class="fx-verdict">${verdict}</div>${mgExplain(q,val)}`:q.kind==="st"?`<div class="fx-verdict">${verdict}</div>${starExplain(q,val)}`:q.oi?`<div class="fx-verdict">${verdict}</div>${gramExplain(q,val)}`:q.exh?`<div class="fx-verdict">${verdict}</div>${q.exh}`:verdict+"<br><span style='font-weight:500'>"+esc(q.ex)+"</span>";
   $("#qScore").textContent=`Skor: ${score}`;$("#qNext").style.display="inline-flex";$("#qNext").textContent=qi===qs.length-1?"Lihat hasil →":"Lanjut →";
 }
 $("#qNext").onclick=()=>{qi++;if(qi<qs.length)showQ();else{endQuiz()}window.scrollTo({top:0,behavior:"smooth"})};
