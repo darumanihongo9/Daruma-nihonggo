@@ -315,7 +315,14 @@
 const SANDI = "bayukece";
     const PAKAI_KUNCI = true;
 const MAINTENANCE = true;
-if (!MAINTENANCE) {
+const KODE_ADMIN = "rahasiaku";
+if (location.search.includes("admin=" + KODE_ADMIN)) {
+  localStorage.setItem("aku", "ya");
+}
+if (location.search.includes("keluar")) {
+  localStorage.removeItem("aku");
+}
+if (!MAINTENANCE || localStorage.getItem("aku") === "ya") {
   document.getElementById("perbaikan").style.display = "none";
 }
 const kunci = document.getElementById("kunci");
