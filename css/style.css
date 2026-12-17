@@ -473,3 +473,5 @@ rt{font-family:var(--jp);font-weight:400}
 .kunci-kotak input{padding:10px 14px;font-size:16px;border:1px solid #ddd;border-radius:10px;width:200px}
 .kunci-kotak button{padding:10px 20px;margin-left:6px;border:0;border-radius:10px;background:#d6382f;color:#fff;font-size:16px;cursor:pointer}
 #sandiSalah{color:#d6382f}
+#perbaikan{position:fixed;inset:0;z-index:10000;background:#f6efe4;display:flex;align-items:center;justify-content:center;padding:20px}
+.perbaikan-kotak{background:#fff;padding:32px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1);max-width:360px}
