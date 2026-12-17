@@ -20,7 +20,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body><div id="kunci">
+<body>
+  <div id="perbaikan">
+  <div class="perbaikan-kotak">
+    <h2>🛠️ Sedang Perbaikan</h2>
+    <p>Web Daruma Nihongo sedang diperbarui.</p>
+    <p>Silakan kembali lagi nanti ya 🙏</p>
+  </div>
+</div>
+  <div id="kunci">
   <div class="kunci-kotak">
     <h2>🔒 Daruma Nihongo</h2>
     <p>Masukkan sandi</p>
@@ -305,8 +313,13 @@
 <script src="js/app.js"></script>
   <script>
 const SANDI = "bayukece";
+    const PAKAI_KUNCI = true;
+const MAINTENANCE = true;
+if (!MAINTENANCE) {
+  document.getElementById("perbaikan").style.display = "none";
+}
 const kunci = document.getElementById("kunci");
-if (localStorage.getItem("sudahMasuk") === "ya") {
+if (!PAKAI_KUNCI || localStorage.getItem("sudahMasuk") === "ya") {
   kunci.style.display = "none";
 }
 function cekSandi() {
