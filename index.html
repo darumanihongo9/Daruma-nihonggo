@@ -20,7 +20,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body><div id="kunci">
+  <div class="kunci-kotak">
+    <h2>🔒 Daruma Nihongo</h2>
+    <p>Masukkan sandi</p>
+    <input type="password" id="sandiInput" placeholder="Sandi...">
+    <button id="sandiBtn">Masuk</button>
+    <p id="sandiSalah"></p>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
@@ -295,5 +303,25 @@
 <script src="data/bunpouData-1.js"></script>
 <script src="data/bunpouData-2.js"></script>
 <script src="js/app.js"></script>
+  <script>
+const SANDI = "bayukece";
+const kunci = document.getElementById("kunci");
+if (localStorage.getItem("sudahMasuk") === "ya") {
+  kunci.style.display = "none";
+}
+function cekSandi() {
+  const isi = document.getElementById("sandiInput").value;
+  if (isi === SANDI) {
+    localStorage.setItem("sudahMasuk", "ya");
+    kunci.style.display = "none";
+  } else {
+    document.getElementById("sandiSalah").textContent = "Sandi salah, coba lagi";
+  }
+}
+document.getElementById("sandiBtn").onclick = cekSandi;
+document.getElementById("sandiInput").onkeydown = function (e) {
+  if (e.key === "Enter") cekSandi();
+};
+</script>
 </body>
 </html>
