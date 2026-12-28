@@ -275,9 +275,10 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 40px}
 .mg-break{display:grid;grid-template-columns:1fr auto;gap:6px 16px;max-width:360px;margin:14px auto 0;text-align:left;font-size:14px}
 .mg-break span:nth-child(even){font-weight:700;text-align:right}
 .vex{display:none;margin-top:8px;padding:8px 10px;border-left:3px solid var(--red);background:var(--bg2);border-radius:0 8px 8px 0}.vitem.open .vex{display:block}.vex .vexh{font-size:10px;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}.vex .jp{font-family:var(--jp);font-size:15px;line-height:1.7;font-weight:400}.vex .jp b{font-weight:400;text-decoration:underline;text-underline-offset:3px;color:var(--red)}.vex .tr{font-size:13px;color:var(--muted);margin-top:2px}
-.vitem{display:grid!important;grid-template-columns:auto 1fr;align-items:center;align-content:start;column-gap:12px;row-gap:4px;position:relative;padding-right:52px}
+.vitem{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-items:center;column-gap:12px;row-gap:4px;position:relative;padding-right:52px}
 .vitem>.vno{grid-column:1}.vitem>.vw{grid-column:2}.vitem>.vw:first-child{grid-column:1/-1}
-.vitem>.mean{grid-column:1/-1}
+.vitem>.mean{grid-column:1/-1;align-self:stretch;display:flex;flex-direction:column}
+.vitem>.mean>small{order:9;margin-top:auto!important;padding-top:10px}
 .vitem .vw{font-family:var(--jp);font-size:24px;font-weight:500;line-height:1.9;min-width:0;overflow-wrap:anywhere}
 .vitem .vw.long{font-size:19px}
 .vitem .vw ruby{font-size:inherit;font-weight:inherit}
@@ -287,7 +288,7 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 40px}
 .vnote{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6;background:var(--bg2);border-radius:8px;padding:6px 8px}
 .vday{display:none;align-items:center;gap:10px;margin:0 0 16px;font-weight:600;color:var(--muted);font-size:14px}
 .vday select{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.vitem .mean small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.vitem .mean small{display:block;margin-top:10px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
 .lvtabs{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px;margin-bottom:16px}
 .lvtabs button{border:0;background:none;color:var(--muted);font-weight:800;font-size:15px;padding:9px 20px;border-radius:12px;transition:.2s}
 .lvtabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
