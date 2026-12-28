@@ -8953,7 +8953,7 @@ function wordRuby(w,r){if(!KWI){KWI={};KJD.W.forEach((x,i)=>KWI[x[0]+"|"+x[1]]=i
       h+=`<ruby>${esc(base)}<rt>${esc(r.slice(st,en))}</rt></ruby>`}
     else{h+=esc(ch[j]);j++}}
   return h}
-function vItem(v,lv,no){const lg=[...v[0]].length>6?" long":"";return `<div class="vitem" data-k="${esc(v[0]+"|"+v[1])}">${no?`<span class="vno">${no}</span>`:""}<span class="vw${lg}">${wordRuby(v[0],v[1])}</span><div class="mean"><div>${esc(v[2])}</div><small>${CAT[v[3]]||""}</small>${v[5]?`<div class="vnote">${v[5].split("¶").map(esc).join("<br>")}</div>`:""}<div class="vex"></div></div><span class="lvb ${lv}">${lv}</span></div>`}
+function vItem(v,lv,no){const lg=[...v[0]].length>6?" long":"";return `<div class="vitem" data-k="${esc(v[0]+"|"+v[1])}">${no?`<span class="vno">${no}</span>`:""}<span class="vw${lg}">${wordRuby(v[0],v[1])}</span><div class="mean"><div>${esc(v[2])}</div>${v[5]?`<div class="vnote">${v[5].split("¶").map(esc).join("<br>")}</div>`:""}<div class="vex"></div></div><span class="lvb ${lv}">${lv}</span></div>`}
 function renderVocab(keep){
   if(!keep)vShow=60;
   const q=$("#vSearch").value.trim().toLowerCase();
