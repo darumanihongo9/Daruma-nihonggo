@@ -202,8 +202,8 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 40px}
 .ik-dh .jp{font-family:var(--jp);font-weight:400}.ik-eqm{color:var(--red)}
 .vitem .mean small.ik-syn{text-transform:none;letter-spacing:0;font-family:var(--jp);font-size:14px;font-weight:400;color:var(--indigo)}
 .ik-syn span{color:var(--muted)}
-.ik-hide .ik-card .mean{filter:blur(6px);opacity:.5;transition:.2s}
-.ik-hide .ik-card.open .mean{filter:none;opacity:1}
+.ik-hide .vitem .mean{filter:blur(6px);opacity:.5;transition:.2s}
+.ik-hide .vitem.open .mean,.ik-hide .vitem.rev .mean{filter:none;opacity:1}
 .vm-ik{display:flex;flex-direction:column;gap:2px;margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:var(--bg2)}.vm-ik .jp{font-family:var(--jp);font-size:17px;color:var(--indigo)}.vm-ik small{font-size:12px;color:var(--muted)}
 .ik-g{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-sm,0 2px 8px rgba(0,0,0,.03))}
 .ik-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--line)}
@@ -662,6 +662,7 @@ rt{font-family:var(--jp);font-weight:400}
     <div class="toolbar">
       <div class="search"><input id="vSearch" placeholder="Cari kata atau arti…"></div>
       <label class="toggle"><input type="checkbox" id="furi" checked><span class="sw"></span>Furigana</label>
+      <label class="toggle"><input type="checkbox" id="vHide"><span class="sw"></span>Latihan</label>
     </div>
     <div class="srcsw" id="vSrc"></div><div class="chips" id="vChips" style="margin-bottom:12px"></div>
     <div class="count" id="vCount"></div>
@@ -9060,7 +9061,7 @@ function renderVocab(keep){
   if(!keep)vShow=60;
   const q=$("#vSearch").value.trim().toLowerCase();
   const hit=v=>!q||v.slice(0,3).join(" ").toLowerCase().includes(q);
-  $("#vList").className="vlist"+($("#furi").checked?"":" hide-rt");
+  $("#vList").className="vlist"+($("#furi").checked?"":" hide-rt")+($("#vHide").checked?" ik-hide":"");
   const nav=$("#vDayNav");nav.innerHTML="";
   if(vLv==="N2"){
     const M=VBYL.N2,groups=[];
@@ -9076,14 +9077,14 @@ function renderVocab(keep){
     for(const [d,f,all] of groups){if(n>=lim)break;
       if(vDay==="all"||q)html+=`<div class="vdayh">${d==="x"?"Kosakata lainnya":"Day "+d}<small>${f.length===all?all+" kata":f.length+" dari "+all+" kata"}</small></div>`;
       for(const [v,no] of f){if(n>=lim)break;html+=vItem(v,"N2",no);n++}}
-    $("#vCount").textContent=SRCN[vSrc]+" · "+(q?`${total} kata ditemukan di semua Day`:vDay==="all"?`${total} kata · JLPT N2 · per Day`:`${vDay==="x"?"Kosakata lainnya":"Day "+vDay} · ${total} kata · ketuk kata untuk lihat penjelasan`);
+    $("#vCount").textContent=SRCN[vSrc]+" · "+(q?`${total} kata ditemukan di semua Day`:vDay==="all"?`${total} kata · JLPT N2 · per Day`:`${vDay==="x"?"Kosakata lainnya":"Day "+vDay} · ${total} kata · ketuk kata untuk lihat penjelasan`)+($("#vHide").checked?" · latihan: ketuk sekali untuk lihat arti, ketuk lagi untuk penjelasan":"");
     $("#vMore").style.display=total>lim?"inline-flex":"none";$("#vMore").textContent=`Tampilkan lebih banyak (${total-lim} lagi)`;
     $("#vList").innerHTML=html||`<div class="empty">Tidak ditemukan <svg class="emp-dm" viewBox="0 0 100 100" aria-hidden="true"><use href="#daruma"/></svg></div>`;
     if(!q&&vDay!=="all"&&vDay!=="x"){const d=+vDay;nav.innerHTML=(d>1?`<button class="btn btn-soft" data-go="${d-1}">‹ Day ${d-1}</button>`:"")+(d<DNv().length?`<button class="btn btn-soft" data-go="${d+1}">Day ${d+1} ›</button>`:"")}
     return;
   }
   const list=VOCAB[vLv].filter(v=>(vCat==="all"||v[3]===vCat)&&hit(v));
-  $("#vCount").textContent=`${list.length} kata · JLPT ${vLv} · ketuk kata untuk lihat penjelasan`;
+  $("#vCount").textContent=`${list.length} kata · JLPT ${vLv} · ketuk kata untuk lihat penjelasan`+($("#vHide").checked?" · latihan: ketuk sekali untuk lihat arti, ketuk lagi untuk penjelasan":"");
   $("#vMore").style.display=list.length>vShow?"inline-flex":"none";$("#vMore").textContent=`Tampilkan lebih banyak (${list.length-vShow} lagi)`;
   $("#vList").innerHTML=list.length?list.slice(0,vShow).map(v=>vItem(v,vLv)).join(""):`<div class="empty">Tidak ditemukan <svg class="emp-dm" viewBox="0 0 100 100" aria-hidden="true"><use href="#daruma"/></svg></div>`;
 }
@@ -9113,14 +9114,14 @@ function openVocab(k,lv){
   h+=kjSec(v[0]);
   $("#vmBody").innerHTML=h;$("#vModal").classList.add("show");$("#vModal .card").scrollTop=0;
 }
-$("#vList").onclick=e=>{const it=e.target.closest(".vitem");if(it){VMH=[];openVocab(it.dataset.k,vLv)}};
+$("#vList").onclick=e=>{const it=e.target.closest(".vitem");if(!it)return;if($("#vHide").checked&&!it.classList.contains("rev")){it.classList.add("rev");return}VMH=[];openVocab(it.dataset.k,vLv)};
 $("#vmBody").onclick=e=>{const b=e.target.closest(".vm-rel");if(b){if(VMCUR)VMH.push(VMCUR);if(b.dataset.ikr!=null)openIK(+b.dataset.ikr);else openVocab(b.dataset.k)}};
 $("#vmBack").onclick=()=>{const p=VMH.pop();if(p){if(p.ik!=null)openIK(p.ik);else openVocab(p.k,p.lv)}};
 const vmShut=()=>{$("#vModal").classList.remove("show");VMH=[]};
 $("#vmClose").onclick=$("#vmDone").onclick=vmShut;
 $("#vModal").onclick=e=>{if(e.target.id==="vModal")vmShut()};
 
-$("#vSearch").oninput=()=>renderVocab();$("#furi").onchange=()=>renderVocab(true);$("#vMore").onclick=()=>{vShow+=120;renderVocab(true)};
+$("#vSearch").oninput=()=>renderVocab();$("#furi").onchange=()=>renderVocab(true);$("#vHide").checked=store.get("vHide",false);$("#vHide").onchange=()=>{store.set("vHide",$("#vHide").checked);renderVocab(true)};$("#vMore").onclick=()=>{vShow+=120;renderVocab(true)};
 
 /* grammar (bunpou) */
 let gLv=store.get("gLv2","N5"),gShow=30;if(!BLV.includes(gLv))gLv="N5";
