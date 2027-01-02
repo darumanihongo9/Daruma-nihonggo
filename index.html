@@ -450,12 +450,12 @@ ruby{ruby-align:center}
 /* Flashcard */
 .fc-wrap{max-width:560px;margin:0 auto}#v-flashcard{overflow-x:clip}
 .fc-scene{perspective:1200px;height:340px;margin:20px 0;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.fc-scene.drag{transition:none!important}.fc-scene.anim{transition:transform .25s ease,opacity .25s ease}
+.fc-scene.drag{transition:none!important}.fc-scene.anim{transition:transform .15s ease-out,opacity .15s ease-out}
 .fc-stamp{position:absolute;top:18px;z-index:5;pointer-events:none;opacity:0;padding:6px 14px;border-radius:12px;border:2px solid;font-weight:800;font-size:16px;letter-spacing:.5px;background:var(--card)}
 .fc-stamp.yes{left:18px;color:#4d7c3f;border-color:#4d7c3f;transform:rotate(-8deg)}
 .fc-stamp.no{right:18px;color:var(--red);border-color:var(--red);transform:rotate(8deg)}
 .fc-swipehint{text-align:center;color:var(--muted);font-size:13px;margin:-8px 0 12px}
-.fc{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1.2);transform-style:preserve-3d;cursor:pointer}
+.fc{position:relative;width:100%;height:100%;transition:none;transform-style:preserve-3d;cursor:pointer}
 .fc.flip{transform:rotateY(180deg)}
 .fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
 .fc-front{background:var(--card)}
@@ -9843,7 +9843,7 @@ function showCard(){
     if(deck==="kanji"){const k=KANJI[i];$("#fcFront").className="big";$("#fcFront").textContent=k[0];$("#fcR").textContent=k[1]+" ／ "+k[2];$("#fcM").textContent=k[3];$("#fcX").textContent=k[4]+"（"+k[5]+"）"+k[6];$("#fcEx").innerHTML="";fcFit()}
     else if(isIK()){const x=IKALL[i].x;$("#fcFront").className="big word";$("#fcFront").textContent=x[0];$("#fcR").textContent=x[1];$("#fcM").textContent=x[3];$("#fcX").innerHTML=`<span class="jp" style="color:#f3d08a">≒ ${esc(x[2])}</span> · 言い換え`;const ex=x[7]||EXV[x[5]]||[];$("#fcEx").innerHTML=ex.slice(0,3).map((e,n)=>`<div class="fx-i"><span class="fx-n">${n+1}</span><div class="fx-b"><div class="j jp">${furiH(e[0])}</div><div class="t">${esc(e[1])}</div></div></div>`).join("")}
     else{const v=isM3()?NM3V[i][0]:VOCAB[vd()][i];$("#fcFront").className="big word";$("#fcFront").textContent=v[0];$("#fcR").textContent=v[1];$("#fcM").textContent=v[2];$("#fcX").textContent=CAT[v[3]]+(isM3()?" · 森 Nihongo no Mori N3":" · JLPT "+vd());let ex=EXV[v[0]+"|"+v[1]]||[];if(ex.length&&!Array.isArray(ex[0]))ex=[ex];$("#fcEx").innerHTML=ex.slice(0,3).map((e,n)=>`<div class="fx-i"><span class="fx-n">${n+1}</span><div class="fx-b"><div class="j jp">${furiH(e[0])}</div><div class="t">${esc(e[1])}</div></div></div>`).join("")}fcFit()
-  },120);
+  },0);
   $("#fcPos").textContent=(isIK()?(fcDay==="all"?"言い換え · ":(IKSHORT[IK[+fcDay].c]||IK[+fcDay].c)+" · "):isV2()||isM3()?(fcDay==="all"?"Semua Day · ":fcDay==="x"?"Lainnya · ":"Day "+fcDay+" · "):"")+`Kartu ${pos+1} / ${order.length}`+(mastered.has(idOf(i))?" · ✓":"");
 }
 function fcFit(){const sc=document.querySelector(".fc-scene"),bk=document.querySelector(".fc-back");sc.style.height="";const need=bk.scrollHeight;if(need>bk.clientHeight+2)sc.style.height=(need+4)+"px"}
@@ -9862,8 +9862,7 @@ $("#fc").onclick=()=>{if(fcDragged){fcDragged=false;return}flip()};
    const lim=Math.min(110,sc.clientWidth*.25);
    if(Math.abs(dx)<lim){set(0);return}
    busy=true;const yes=dx>0;sc.style.transform=`translateX(${(yes?1:-1)*sc.clientWidth*1.3}px) rotate(${yes?18:-18}deg)`;sc.style.opacity="0";
-   setTimeout(()=>{(yes?$("#fcYes"):$("#fcNo")).click();sc.classList.remove("anim");set(0);sc.style.transform="scale(.94)";
-     requestAnimationFrame(()=>{sc.classList.add("anim");sc.style.transform="";sc.style.opacity="";setTimeout(()=>{sc.classList.remove("anim");busy=false},260)})},230)};
+   setTimeout(()=>{sc.classList.remove("anim");(yes?$("#fcYes"):$("#fcNo")).click();set(0);sc.style.opacity="";busy=false},150)};
  sc.addEventListener("pointerup",end);sc.addEventListener("pointercancel",e=>{if(on){on=false;drag=false;sc.classList.remove("drag");sc.classList.add("anim");set(0)}});
 }
 const next=()=>{if(!order.length)return;pos=(pos+1)%order.length;showCard()};
